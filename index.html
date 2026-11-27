@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrainLedger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section id="auth-view" class="auth">
+    <div class="auth-card">
+      <h1>GrainLedger</h1>
+      <p class="muted">Track grain stock, purchases and sales in one ledger.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Sign in</button>
+        <button class="tab" data-tab="register">Create account</button>
+      </div>
+      <form id="login-form" novalidate>
+        <label>Email<input id="login-email" type="email" autocomplete="email"></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password"></label>
+        <p class="error" id="login-error"></p>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+      <form id="register-form" class="hidden" novalidate>
+        <label>Full name<input id="reg-name" type="text" autocomplete="name"></label>
+        <label>Email<input id="reg-email" type="email" autocomplete="email"></label>
+        <label>Password (6+ characters)<input id="reg-password" type="password" autocomplete="new-password"></label>
+        <p class="error" id="register-error"></p>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <span class="brand">GrainLedger</span>
+      <nav>
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="inventory">Inventory</button>
+        <button class="nav-btn" data-view="transactions">Transactions</button>
+      </nav>
+      <div class="user"><span id="user-name"></span><button id="logout-btn" class="btn ghost">Sign out</button></div>
+    </header>
+
+    <main>
+      <section id="view-dashboard">
+        <h2>Dashboard</h2>
+        <div class="stats" id="stats"></div>
+        <div class="two-col">
+          <div class="panel"><h3>Low stock</h3><ul id="low-stock" class="plain-list"></ul></div>
+          <div class="panel"><h3>Recent transactions</h3><ul id="recent" class="plain-list"></ul></div>
+        </div>
+      </section>
+
+      <section id="view-inventory" class="hidden">
+        <h2>Inventory</h2>
+        <form id="grain-form" class="panel form-grid" novalidate>
+          <input type="hidden" id="grain-id">
+          <label>Grain<input id="grain-name" type="text" placeholder="e.g. Wheat"></label>
+          <label>Quantity (kg)<input id="grain-qty" type="number" min="0" step="any"></label>
+          <label>Price per kg (Rs)<input id="grain-price" type="number" min="0" step="any"></label>
+          <label>Reorder level (kg)<input id="grain-reorder" type="number" min="0" step="any"></label>
+          <p class="error" id="grain-error"></p>
+          <div class="actions">
+            <button class="btn primary" type="submit" id="grain-submit">Add grain</button>
+            <button class="btn ghost hidden" type="button" id="grain-cancel">Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Grain</th><th>In stock (kg)</th><th>Price/kg</th><th>Reorder at</th><th></th></tr></thead>
+          <tbody id="inventory-body"></tbody>
+        </table></div>
+      </section>
+
+      <section id="view-transactions" class="hidden">
+        <h2>Transactions</h2>
+        <form id="txn-form" class="panel form-grid" novalidate>
+          <label>Type
+            <select id="txn-type"><option value="purchase">Purchase (stock in)</option><option value="sale">Sale (stock out)</option></select>
+          </label>
+          <label>Grain<select id="txn-grain"></select></label>
+          <label>Quantity (kg)<input id="txn-qty" type="number" min="0" step="any"></label>
+          <label>Price per kg (Rs)<input id="txn-price" type="number" min="0" step="any"></label>
+          <label>Party (supplier or buyer)<input id="txn-party" type="text"></label>
+          <p class="error" id="txn-error"></p>
+          <div class="actions"><button class="btn primary" type="submit">Record transaction</button></div>
+        </form>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Date</th><th>Type</th><th>Grain</th><th>Qty (kg)</th><th>Total</th><th>Party</th></tr></thead>
+          <tbody id="txn-body"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
