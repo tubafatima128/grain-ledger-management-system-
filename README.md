@@ -1,11 +1,53 @@
-# GrainLedger – Digital Grain Management System
+# GrainLedger — Grain Business Management System
 
-GrainLedger is a digital grain management and record-keeping system designed to simplify the way grain businesses manage customer accounts, grain transactions, rates, and financial balances. In many traditional grain businesses, records are maintained in notebooks or scattered documents. This approach can make it difficult to find previous transactions, calculate outstanding balances, track changing grain prices, and maintain accurate customer histories. GrainLedger aims to organize these activities in one convenient and easy-to-use application.
+A responsive front-end prototype for the SE1001 Introduction to Software Engineering project.
 
-The system provides a central dashboard where users can view an overview of business activity and access sections. Users can maintain customer records, including basic customer information, and search for customers when needed. The application also supports the management of grain types and their rates, helping users keep pricing information organized.
+## Features
+- Customer creation, search, customer classification and eligible temporary-customer archiving.
+- Grain type and dated rate management.
+- Grain Given, Grain Received, Cash Received and Cash Given transaction entry.
+- Transaction value calculation and stored applied-rate snapshot.
+- Customer ledger with date/type filters and calculated running balances.
+- Dashboard summary and local audit events.
+- Browser Local Storage persistence.
+- Responsive layout for desktop and mobile.
 
-A key feature of GrainLedger is transaction recording. Users can record grain given to a customer, grain received from a customer, cash received, and cash given. Each transaction can be associated with a customer and recorded with its relevant details. The system calculates transaction values using the applicable grain rate and updates the customer's ledger. This helps users follow account activity and understand the balance resulting from recorded transactions.
+## Run locally
+1. Download and extract the project folder.
+2. Open the folder in Visual Studio Code.
+3. Install the **Live Server** extension if it is not already installed.
+4. Right-click `index.html` and choose **Open with Live Server**.
+5. The app opens in your browser. Data is saved in that browser's Local Storage.
 
-The customer ledger provides a transaction history for an individual customer. Users can review entries and apply available filters, such as date or transaction type, to find particular records more easily. Recent activity can also be viewed from the dashboard. These features reduce the need to search through multiple paper records and make routine record-keeping more organized.
+You can also use a local static web server. Because the JavaScript uses ES modules, do not open `index.html` directly using a `file://` URL.
 
-GrainLedger is intended to make daily grain business operations more efficient, consistent, and manageable. By keeping customer information, rates, and transaction histories together, it can help reduce manual calculations and make account information easier to access. The application is developed as a practical academic project, with a simple interface that supports the core activities of grain record management. Its current prototype stores information in the browser, so it is suitable for demonstration and evaluation rather than secure, multi-user production use. Future improvements could include secure user accounts, a shared database, automated backups, detailed reports, and deployment for access across multiple devices.
+## Demo data
+The first launch includes clearly labelled fictional demonstration records: 12 sample customers, 4 grain types, and 28 sample transactions. Use **Reset demo data** in the sidebar to restore these records. Use **Reset demo data** in the sidebar to restore the original sample data.
+
+## Important academic prototype limitations
+- This is a client-side academic prototype. Local Storage is not a secure production database.
+- The balance sign convention is explicitly provisional: Grain Given and Cash Given increase the debit balance; Grain Received and Cash Received decrease it. Confirm the convention with the business owner before real accounting use.
+- The UI does not implement secure server-side authentication or real role-based authorization.
+- Posted transactions are not editable or deletable. A production system should implement authorized compensating corrections with a reason and audit trail.
+- Audit events are stored locally and are not tamper-proof.
+- Data exists only in the current browser profile/device; there is no cloud synchronization or backup service.
+
+## Suggested GitHub Pages deployment
+1. Create a GitHub repository and upload all project files, preserving the `css` and `js` folders.
+2. Open repository **Settings → Pages**.
+3. Under Build and deployment, choose **Deploy from a branch**.
+4. Select `main` and `/ (root)`, then Save.
+5. Wait for GitHub Pages to publish and copy the public URL.
+
+## Project structure
+```text
+GrainLedger/
+├── index.html
+├── README.md
+├── css/
+│   └── styles.css
+└── js/
+    ├── app.js
+    ├── ledger.js
+    └── storage.js
+```
