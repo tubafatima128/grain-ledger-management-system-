@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GrainLedger grain business management prototype">
+  <title>GrainLedger | Grain Business Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="GrainLedger home">
+        <span class="brand-mark">G</span>
+        <span><strong>GrainLedger</strong><small>GRAIN BUSINESS MANAGER</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-link" data-page="transactions"><span>⇄</span> Transactions</button>
+        <button class="nav-link" data-page="ledger"><span>▤</span> Customer ledger</button>
+        <button class="nav-link" data-page="rates"><span>◈</span> Grain & rates</button>
+        <button class="nav-link" data-page="admin"><span>▣</span> Admin activity</button>
+        <button class="nav-link" data-page="staff"><span>♙</span> Staff & access</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Business settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="prototype-note"><span class="status-dot"></span><div><b>Academic prototype</b><small>Data saved in this browser</small></div></div>
+        <button class="text-button" id="resetDemo">Reset demo data</button>
+        <button class="text-button" id="logoutButton">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow">GRAIN BUSINESS MANAGEMENT</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="topbar-right"><span class="today" id="todayLabel"></span><span class="avatar">GL</span><span class="signed-user" id="signedUser">Admin</span></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><h2>Business overview</h2><p class="muted">A quick view of your customers and today's activity.</p></div><button class="btn btn-primary" data-go="transactions">＋ Record transaction</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total customers</span><span class="stat-icon green">♙</span></div><strong id="statCustomers">0</strong><small>Active customer accounts</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Transactions this month</span><span class="stat-icon blue">⇄</span></div><strong id="statTransactions">0</strong><small>Recorded account entries</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Grain moved this month</span><span class="stat-icon gold">◈</span></div><strong id="statVolume">0 kg</strong><small>Total quantity given and received</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Net customer balance</span><span class="stat-icon purple">₨</span></div><strong id="statBalance">₨0</strong><small>Provisional debit convention</small></article>
+        </div>
+        <div class="analytics-grid">
+          <article class="panel analytics-panel"><div class="panel-heading"><div><h3>Transaction activity</h3><p class="muted">Daily entries over the last seven days</p></div><span class="tag">Last 7 days</span></div><div id="activityChart" class="activity-chart" aria-label="Transaction activity chart"></div></article>
+          <article class="panel analytics-panel"><div class="panel-heading"><div><h3>Customer balance overview</h3><p class="muted">Highest outstanding balances</p></div><button class="text-button" data-go="customers">Customers →</button></div><div id="balanceOverview" class="balance-overview"></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p class="muted">Latest activity across customer accounts</p></div><button class="text-button" data-go="transactions">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Transaction</th><th>Date</th><th class="align-right">Value (PKR)</th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p class="muted">Common tasks</p></div></div><button class="quick-action" data-go="customers"><span class="quick-icon">＋</span><span><b>Add a customer</b><small>Create a customer account</small></span><i>→</i></button><button class="quick-action" data-go="transactions"><span class="quick-icon">⇄</span><span><b>Record a transaction</b><small>Enter grain or cash movement</small></span><i>→</i></button><button class="quick-action" data-go="rates"><span class="quick-icon">◈</span><span><b>Update grain rates</b><small>Manage current commodity rates</small></span><i>→</i></button></article>
+        </div>
+        <div class="dashboard-footnote"><span class="status-dot"></span> Demonstration workspace · Sample records are provided for academic presentation and can be reset at any time.</div>
+        <div class="notice"><b>Balance calculation note</b><span>The debit/credit direction is provisional and must be confirmed by the business owner. This prototype uses Grain Given and Cash Given as increases, and Grain Received and Cash Received as decreases.</span></div>
+      </section>
+
+      <section class="page" id="page-customers">
+        <div class="page-toolbar"><div><h2>Customer directory</h2><p class="muted">Create and find customer accounts.</p></div><button class="btn btn-primary" id="showCustomerForm">＋ Add customer</button></div>
+        <div class="panel form-panel hidden" id="customerFormPanel"><div class="panel-heading"><h3 id="customerFormTitle">New customer</h3><button class="icon-button" id="closeCustomerForm" aria-label="Close">×</button></div><form id="customerForm" class="form-grid"><label>Full name<input name="name" required maxlength="80" placeholder="e.g. Muhammad Ali"></label><label>Mobile number<input name="phone" required maxlength="20" placeholder="03XX XXXXXXX"></label><label>Customer type<select name="type"><option>Permanent</option><option>Temporary</option></select></label><label>Address (optional)<input name="address" maxlength="120" placeholder="Village / city"></label><div class="form-actions"><button type="button" class="btn btn-light" id="cancelCustomer">Cancel</button><button class="btn btn-primary">Save customer</button></div></form></div>
+        <div class="panel"><div class="table-toolbar"><input id="customerSearch" class="search-input" placeholder="Search by customer name or mobile number…"><span class="muted" id="customerCount"></span></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Type</th><th class="align-right">Balance (PKR)</th><th>Status</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-transactions">
+        <div class="page-toolbar"><div><h2>Record transaction</h2><p class="muted">Post a grain or cash movement to a customer account.</p></div></div>
+        <div class="two-column">
+          <article class="panel"><div class="panel-heading"><h3>Transaction details</h3><span class="tag">New entry</span></div><form id="transactionForm" class="form-grid one-col">
+            <label>Customer<select name="customerId" id="transactionCustomer" required><option value="">Select customer</option></select></label>
+            <label>Transaction type<select name="type" id="transactionType"><option>Grain Given</option><option>Grain Received</option><option>Cash Received</option><option>Cash Given</option></select></label>
+            <div id="grainFields"><label>Grain type<select name="grainId" id="transactionGrain"><option value="">Select grain</option></select></label><div class="inline-fields"><label>Quantity (kg)<input name="quantity" id="transactionQuantity" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Applied rate (PKR/kg)<input name="rate" id="transactionRate" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div></div>
+            <label id="cashField" class="hidden">Cash amount (PKR)<input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+            <label>Date<input name="date" type="date" id="transactionDate" required></label>
+            <label>Note (optional)<textarea name="note" rows="2" maxlength="250" placeholder="Add a short note…"></textarea></label>
+            <div class="calculation-box"><span>Calculated transaction value</span><strong id="transactionPreview">₨0.00</strong><small>Grain value = quantity × applied rate</small></div>
+            <button class="btn btn-primary btn-wide">Save transaction</button>
+          </form></article>
+          <article class="panel guidance-panel"><h3>Transaction types</h3><div class="type-explain"><b>Grain Given</b><p>Business gives grain to the customer. Value is quantity × applied rate.</p></div><div class="type-explain"><b>Grain Received</b><p>Business receives grain from the customer. The applied rate is saved with the entry.</p></div><div class="type-explain"><b>Cash Received / Cash Given</b><p>Record the cash amount in Pakistani Rupees (PKR).</p></div><div class="notice compact"><b>Important</b><span>Posted entries cannot be edited or deleted in this prototype. Corrections should be recorded as separate, linked reversal entries in a production implementation.</span></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Transaction register</h3><p class="muted">All recorded customer transactions, newest first.</p></div><input id="transactionSearch" class="search-input" placeholder="Search customer, type or date…"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Type</th><th>Grain</th><th>Quantity</th><th class="align-right">Value (PKR)</th></tr></thead><tbody id="transactionRows"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-ledger">
+        <div class="page-toolbar"><div><h2>Customer ledger</h2><p class="muted">Chronological transaction history and calculated balance.</p></div></div>
+        <div class="panel"><div class="ledger-controls"><label class="grow">Select customer<select id="ledgerCustomer"><option value="">Select customer</option></select></label><label>From date<input type="date" id="ledgerFrom"></label><label>To date<input type="date" id="ledgerTo"></label><label>Type<select id="ledgerType"><option value="">All types</option><option>Grain Given</option><option>Grain Received</option><option>Cash Received</option><option>Cash Given</option></select></label></div><div class="ledger-summary"><div><small>Customer</small><b id="ledgerName">Select a customer</b></div><div><small>Calculated balance</small><b id="ledgerBalance">₨0.00</b></div><div><small>Transactions</small><b id="ledgerTotal">0</b></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Transaction</th><th>Grain / Details</th><th>Quantity</th><th class="align-right">Value (PKR)</th><th class="align-right">Running balance</th></tr></thead><tbody id="ledgerRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-rates">
+        <div class="page-toolbar"><div><h2>Grain & rate management</h2><p class="muted">Manage grain types and preserve dated rate history.</p></div><button class="btn btn-primary" id="showGrainForm">＋ Add grain type</button></div>
+        <div class="panel form-panel hidden" id="grainFormPanel"><div class="panel-heading"><h3>New grain type</h3><button class="icon-button" id="closeGrainForm" aria-label="Close">×</button></div><form id="grainForm" class="form-grid"><label>Grain name<input name="name" required maxlength="50" placeholder="e.g. Wheat"></label><label>Current rate (PKR/kg)<input name="rate" type="number" min="0.01" step="0.01" required placeholder="e.g. 85"></label><label>Effective date<input name="effectiveDate" type="date" required id="rateDate"></label><div class="form-actions"><button type="button" class="btn btn-light" id="cancelGrain">Cancel</button><button class="btn btn-primary">Save grain type</button></div></form></div>
+        <div class="panel"><div class="panel-heading"><div><h3>Available grain types</h3><p class="muted">Rates are stored with effective dates.</p></div></div><div class="table-wrap"><table><thead><tr><th>Grain</th><th>Current rate</th><th>Effective date</th><th>Rate history</th></tr></thead><tbody id="grainRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-toolbar"><div><h2>Admin activity & audit log</h2><p class="muted">Review important actions recorded in this browser prototype.</p></div><button class="btn btn-light" id="exportAudit">Export audit CSV</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top">Audit events</div><strong id="auditCount">0</strong><small>Recorded actions</small></article><article class="stat-card"><div class="stat-top">Transactions</div><strong id="adminTxnCount">0</strong><small>Customer account entries</small></article><article class="stat-card"><div class="stat-top">Customers</div><strong id="adminCustomerCount">0</strong><small>Registered accounts</small></article><article class="stat-card"><div class="stat-top">Grain types</div><strong id="adminGrainCount">0</strong><small>Managed commodities</small></article></div>
+        <div class="panel"><div class="panel-heading"><div><h3>Activity history</h3><p class="muted">Actions such as customer creation, rate changes and transaction posting.</p></div><input id="auditSearch" class="search-input" placeholder="Search activity…"></div><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-staff">
+        <div class="page-toolbar"><div><h2>Staff & access management</h2><p class="muted">Maintain a local demonstration list of authorized operators.</p></div></div>
+        <div class="notice"><b>Prototype limitation</b><span>Staff records are stored in this browser only. They do not create secure login accounts or enforce server-side permissions.</span></div>
+        <div class="panel"><div class="panel-heading"><h3>Add staff record</h3></div><form id="staffForm" class="form-grid"><label>Full name<input name="name" required maxlength="80" placeholder="Staff member name"></label><label>Email address<input name="email" type="email" required maxlength="120" placeholder="name@example.com"></label><label>Role<select name="role"><option>Manager</option><option>Cashier</option><option>Authorized assistant</option></select></label><label>Status<select name="status"><option>Active</option><option>Invited</option></select></label><div class="form-actions"><button class="btn btn-primary">Add staff record</button></div></form></div>
+        <div class="panel"><div class="panel-heading"><h3>Staff directory</h3></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-toolbar"><div><h2>Business settings</h2><p class="muted">Configure the business identity displayed in your workspace.</p></div></div>
+        <div class="panel"><div class="panel-heading"><h3>Business profile</h3></div><form id="settingsForm" class="form-grid"><label>Business name<input name="businessName" required maxlength="100" placeholder="Business name"></label><label>Phone number<input name="phone" maxlength="30" placeholder="03XX XXXXXXX"></label><label>Business address<input name="address" maxlength="150" placeholder="City, Punjab"></label><label>Currency<select name="currency"><option value="PKR">PKR — Pakistani Rupee</option></select></label><div class="form-actions"><button class="btn btn-primary">Save settings</button></div></form></div>
+        <div class="notice"><b>Data and security</b><span>This academic version uses browser Local Storage. Do not enter real customer financial data or passwords. Production deployment requires a secure backend, database, authentication and backups.</span></div>
+      </section>
+
+      <footer class="footer">GrainLedger · Academic software engineering project · Prototype data is stored locally in this browser.</footer>
+    </main>
+  </div>
+  <section class="auth-screen" id="authScreen" aria-label="GrainLedger sign in">
+    <div class="auth-brand-panel"><a class="brand auth-brand" href="#"><span class="brand-mark">G</span><span><strong>GrainLedger</strong><small>GRAIN BUSINESS MANAGER</small></span></a><div class="auth-message"><span class="eyebrow">GRAIN BUSINESS MANAGEMENT</span><h1>Your grain business,<br>in control.</h1><p>Manage customer accounts, grain rates, transactions and ledgers in one organized workspace.</p><ul><li>✓ Customer account management</li><li>✓ Dated grain rates and transaction history</li><li>✓ Clear customer ledgers and audit records</li></ul></div><small class="auth-copy">Academic project prototype · Local browser demo</small></div>
+    <div class="auth-form-side"><form id="loginForm" class="auth-card"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to GrainLedger</h2><p class="muted">Use the demonstration account to open the workspace.</p><label>Email address<input name="email" type="email" required value="admin@grainledger.local" autocomplete="username"></label><label>Password<input name="password" type="password" required value="admin123" autocomplete="current-password"></label><button class="btn btn-primary btn-wide">Sign in</button><div class="demo-credentials"><b>Demo credentials</b><span>admin@grainledger.local</span><span>admin123</span></div><p class="auth-footnote">This is a demonstration-only sign-in, not secure authentication. Do not use a real password.</p></form></div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
